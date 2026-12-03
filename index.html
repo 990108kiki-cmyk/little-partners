@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Little Partners</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #8c729e, #21192d 80%);
+  color: #fff;
+  font-family: Georgia, "Noto Serif TC", serif;
+}
+
+#cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 29px;
+  font-weight: normal;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #ead6be;
+}
+
+.gift {
+  position: relative;
+  width: 190px;
+  height: 160px;
+  margin: 65px auto 35px;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+}
+
+.base {
+  position: absolute;
+  bottom: 0;
+  width: 190px;
+  height: 130px;
+  background: linear-gradient(135deg, #efd4b6, #b78b70);
+  border-radius: 8px;
+  box-shadow: 0 20px 40px #0005;
+}
+
+.ribbon {
+  position: absolute;
+  left: 78px;
+  width: 34px;
+  height: 100%;
+  background: #9e5065;
+}
+
+.lid {
+  position: absolute;
+  top: 12px;
+  left: -10px;
+  width: 210px;
+  height: 42px;
+  background: #f5dfc4;
+  border-radius: 6px;
+  transition: transform 1s, opacity 1s;
+  z-index: 2;
+}
+
+.lid::before {
+  content: "";
+  position: absolute;
+  left: 88px;
+  width: 34px;
+  height: 100%;
+  background: #9e5065;
+}
+
+.bow {
+  position: absolute;
+  width: 100%;
+  top: -45px;
+  font-size: 58px;
+  line-height: 1;
+}
+
+button {
+  background: #f3dec4;
+  border: none;
+  padding: 14px 30px;
+  color: #65433f;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 5px 20px #0002;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+#letter {
+  display: none;
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 35px 25px;
+  background: #fff8ed;
+  color: #59443b;
+  border: 1px solid #dcc6ae;
+  border-radius: 18px;
+  box-shadow: 0 15px 60px #0004;
+  line-height: 2;
+}
+
+#letter.show {
+  display: block;
+  animation: appear 1.5s ease;
+}
+
+#letter h2 {
+  font-size: 23px;
+  font-weight: normal;
+  border-bottom: 1px solid #d7bda7;
+  padding-bottom: 15px;
+}
+
+.end {
+  text-align: center;
+  color: #98694f;
+  margin-top: 30px;
+}
+
+.star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99;
+  animation: spark 1.8s forwards;
+}
+
+.open .lid {
+  transform: translateY(-150px) rotate(-25deg);
+  opacity: 0;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spark {
+  to {
+    transform: translateY(200px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 700px) {
+  #letter { margin: 18px 12px; }
+}
+</style>
+</head>
+<body>
+
+<section id="cover">
+
+  <div class="subtitle">A LITTLE GIFT FOR YOU</div>
+
+  <h1>To My Little Partners</h1>
+
+  <div class="gift" id="gift"
+       role="button" tabindex="0"
+       aria-label="打開禮物"
+       onclick="openGift()"
+       onkeydown="if(event.key==='Enter')openGift()">
+
+    <div class="base">
+      <div class="ribbon"></div>
+    </div>
+
+    <div class="lid">
+      <div class="bow">🎀</div>
+    </div>
+
+  </div>
+
+  <p>有些話，想提前跟你們說。</p>
+
+  <button id="openButton" onclick="openGift()">
+    打開禮物 ♡
+  </button>
+
+  <p style="opacity:.6;font-size:12px;margin-top:25px">
+    From your little partner · 2026
+  </p>
+
+</section>
+
+<article id="letter">
+
+  <div style="text-align:center;color:#b48a69">
+    ✦　♡　✦
+  </div>
+
+  <h2>To：我的小夥伴們 🫶🏼</h2>
+
+  <p>有件事情想提前跟你們說，我可能會在這個學期結束後轉學。</p>
+
+  <p>其實這件事我已經考慮很久了，並不是突然做出的決定。這段時間，我慢慢發現自己對護理沒有太大的興趣，也逐漸失去了學習的動力。</p>
+
+  <p>我有自己的夢想，也有一些想嘗試的事情，所以想趁現在重新規劃自己的未來，去探索更適合自己的方向。</p>
+
+  <p>當然，轉學不代表接下來的路會比較輕鬆，只是我希望自己能夠為真正感興趣的事情努力，也願意為自己的選擇負責。</p>
+
+  <p>目前轉學的事情還沒有完全確定，只是覺得應該提前跟你們說一聲。</p>
+
+  <p>很開心這段時間能夠認識你們，平常一起上課、聊天、開玩笑，也留下了不少有趣的回憶。</p>
+
+  <p>如果最後真的轉學了，希望大家還是能保持聯絡，有空一起吃飯、出去玩，不會因為不在同一所學校就變得陌生。</p>
+
+  <p>每個人都有不同的人生規劃，也會在不同的階段做出不同的選擇。希望未來的我們，都能慢慢找到自己真正想走的路。</p>
+
+  <p>剩下的時間就跟平常一樣，好好相處、好好過日子吧。</p>
+
+  <div class="end">
+    <hr style="border:0;border-top:1px solid #d7bda7">
+
+    <h3>祝我們的未來都能順順利利。🫶🏼</h3>
+
+    <p>Different paths, same friendship.</p>
+
+    <p style="font-size:12px">2026.12.03</p>
+
+    <button onclick="resetGift()">
+      重新包裝禮物 🎁
+    </button>
+  </div>
+
+</article>
+
+<script>
+let opened = false;
+
+function createStars() {
+  const symbols = ["✦", "♡", "✨", "⭐"];
+
+  for (let i = 0; i < 40; i++) {
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 70 + "vh";
+    star.style.fontSize = 12 + Math.random() * 22 + "px";
+    star.style.color = "#ffe1a8";
+    star.style.animationDelay = Math.random() * .4 + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 2400);
+  }
+}
+
+function openGift() {
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("openButton").disabled = true;
+  document.getElementById("gift").classList.add("open");
+
+  createStars();
+
+  setTimeout(() => {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("letter").classList.add("show");
+
+    window.scrollTo(0, 0);
+  }, 1100);
+}
+
+function resetGift() {
+  opened = false;
+
+  document.getElementById("letter").classList.remove("show");
+  document.getElementById("gift").classList.remove("open");
+  document.getElementById("cover").style.display = "flex";
+  document.getElementById("openButton").disabled = false;
+
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+  </html>
