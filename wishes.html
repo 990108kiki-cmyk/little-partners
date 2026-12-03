@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061512"><title>A Tree of Wishes · 2026</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:#f6ebcc;background:#061512;font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}body{background:radial-gradient(ellipse at 50% 40%,#12362b 0%,#071c19 45%,#050e12 85%)}main{min-height:100svh;max-width:680px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 16px 28px;text-align:center}header{width:100%;display:flex;justify-content:space-between;align-items:center;color:#a8c4b4;font-size:10px;letter-spacing:.14em}.online:before{content:'●';color:#93ecb6;margin-right:7px}.year{font-size:10px;letter-spacing:.44em;color:#d6bb82;margin:28px 0 8px}h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(36px,9vw,60px);line-height:1.05;margin:0;color:#f8e7b5;letter-spacing:-.04em;text-shadow:0 0 24px #e7c47733}.sub{font-size:11px;color:#a4b7aa;letter-spacing:.17em;margin:13px 0 0}.stage{position:relative;width:100%;height:clamp(300px,53svh,480px);margin:6px 0 0;touch-action:pan-y}canvas{width:100%;height:100%;display:block}.status{margin:4px 0 18px;font-size:11px;color:#93c9ac;letter-spacing:.06em}.status:before{content:'> ';color:#e9c379}.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}button{font:inherit;font-size:12px;color:#f7e9c5;background:#112a23;border:1px solid #476153;border-radius:7px;padding:11px 15px;cursor:pointer;min-height:44px}button.primary{background:#ecd6a0;color:#192c24;border-color:#ecd6a0}button:focus-visible{outline:2px solid #fff;outline-offset:4px}footer{margin-top:24px;font-size:10px;color:#829c91;letter-spacing:.12em}dialog{border:1px solid #bdab78;border-radius:15px;background:#102a23;color:#f8eacb;width:min(90%,400px);padding:28px;text-align:center;box-shadow:0 20px 80px #0008}dialog::backdrop{background:#020a0bd9}dialog h2{font:normal 28px Georgia,serif;margin:8px 0 20px}dialog p{line-height:1.9;font-family:system-ui,sans-serif;font-size:15px;color:#dce7db}dialog button{margin-top:12px}noscript{display:block;color:#fff;padding:20px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.panel{width:100%;text-align:left;border:1px solid #49634b;border-radius:16px;background:#0b211dc9;padding:20px;margin-top:20px;font-family:system-ui,sans-serif}.panel h2{font:normal 24px Georgia,serif;margin:0 0 5px;color:#f8e7b5}.muted{color:#a5bdaf;font-size:12px;line-height:1.6}.panel label{display:block;font-size:13px;margin:12px 0 5px}input,textarea{width:100%;border:1px solid #45604f;background:#091814;color:#fff3d5;padding:12px;border-radius:8px;font:inherit}textarea{resize:vertical;min-height:80px}form button{width:100%;margin-top:12px}#notice{min-height:20px;color:#e6c786;font-size:12px;line-height:1.6}#wishes{display:grid;gap:8px;margin-top:14px}.wishcard{width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;background:#122c25}.wishcard strong{display:block;color:#f3d28a;font-size:14px}.wishcard span{display:block;margin-top:5px;color:#d5e5d9;white-space:pre-wrap;line-height:1.6}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}#detailText{white-space:pre-wrap;overflow-wrap:anywhere}#detailName{overflow-wrap:anywhere}.stage{cursor:crosshair}#mode{font-size:10px;color:#e6c786;letter-spacing:.1em}
+</style>
+</head><body>
+<main>
+<header><span class="online">TREE OF WISHES</span><span>DEC / 2026</span></header>
+<div class="year">A WINTER IN CODE</div><h1>A Tree of Wishes</h1><p class="sub">每一顆星星，都是一份祝福。</p><p id="mode">本機體驗模式</p>
+<div class="stage"><canvas id="tree" role="img" aria-label="由發光字元構成、旋轉的聖誕樹，頂端有一顆金色星星，四周飄雪"></canvas></div>
+<div id="status" class="status" aria-live="off">generating tree...</div>
+<div class="controls"><button id="replay">重新生成 ↻</button><button id="pause">暫停動畫</button><button class="primary" id="wish">拆開祝福 ✦</button></div>
+<section class="panel"><h2>Leave a wish ✦</h2><div class="muted">寫下你的聖誕祝福，讓這棵樹多亮一顆星。<br>留言經審核後才會公開並點亮星星。請使用暱稱，不要留下電話、住址或其他私人資料。</div><form id="wishForm"><label for="nickname">你的暱稱</label><input id="nickname" maxlength="24" required placeholder="例如：小夥伴"><label for="message">你的祝福</label><textarea id="message" maxlength="180" required placeholder="願我們都能找到自己想走的路。"></textarea><button id="submitWish" class="primary" type="submit">掛上我的祝福 ✦</button></form><p id="notice" role="status"></p></section><section class="panel"><div class="toolbar"><h2>Wishes · <span id="count">0</span></h2><button id="refresh">重新整理</button></div><div class="muted">點擊樹上星星，或在下方閱讀已審核的祝福（含創作者祝福，最多 300 則）。</div><div id="wishes"></div></section><footer>MADE WITH CODE &amp; A LITTLE MAGIC · 2026</footer>
+<noscript>請開啟 JavaScript 以欣賞動畫。</noscript>
+</main>
+<dialog id="letter"><div style="color:#e9c379;font-size:24px">✦</div><h2>Merry Christmas!</h2><p>願這個冬天的你，平安、快樂。<br>也願你在新的一年，<br>一步一步走向自己喜歡的人生。</p><p>聖誕快樂！🎄</p><button id="close">收下祝福 ♡</button></dialog>
+<dialog id="detail"><div style="color:#f6d47f;font-size:30px">✦</div><h2 id="detailName"></h2><p id="detailText"></p><button id="detailClose">收下祝福 ♡</button></dialog>
+<script>
+'use strict';
+// Shared mode: fill only the project URL and PUBLIC publishable key.
+const SUPABASE_URL = 'https://lgbwdldrxhebpgchovmd.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_z8JNftd1IFwMHX1q2rrL5g_1ZEWd9Kk';
+const shared = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL) && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+const endpoint = SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/christmas_wishes';
+const localKey='tree-of-wishes-2026-v1';
+const firstWish={id:'founder-star-2026',nickname:'國安',message:'願每個來到這裡的人，都能找到自己真正想走的路。無論今年過得如何，都希望明年的你，能更接近自己嚮往的人生。留下你的祝福，一起點亮這棵聖誕樹吧。Merry Christmas！🎄'};
+let wishes=[firstWish], hitStars=[], busy=false, lastPost=0;
+const $=id=>document.getElementById(id);
+function notice(t){$('notice').textContent=t;}
+$('mode').textContent=shared?'共享模式 · 已審核祝福公開可讀':'本機體驗 · 留言只存在此瀏覽器';
+function readLocal(){try{const v=JSON.parse(localStorage.getItem(localKey)||'[]');return Array.isArray(v)?v:[];}catch{return [];}}
+function showWish(w){$('detailName').textContent=w.nickname+(w.id===firstWish.id?' · 創作者':'');$('detailText').textContent=w.message;$('detail').showModal();}
+$('detailClose').onclick=()=>$('detail').close();
+function renderWishes(){ $('count').textContent=wishes.length;$('wishes').replaceChildren();if(!wishes.length){const e=document.createElement('p');e.className='muted';e.textContent='還沒有祝福，成為第一顆星星吧。';$('wishes').append(e);return;}for(const w of wishes){const b=document.createElement('button');b.type='button';b.className='wishcard';const n=document.createElement('strong'),m=document.createElement('span');n.textContent='✦ '+w.nickname+(w.id===firstWish.id?' · 創作者':'');m.textContent=w.message;b.append(n,m);b.onclick=()=>showWish(w);$('wishes').append(b);}}
+async function loadWishes(){if(!shared){wishes=[firstWish,...readLocal().slice(0,299)];renderWishes();return true;}try{const r=await fetch(endpoint+'?select=id,nickname,message,created_at&order=created_at.desc&limit=300',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY},cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);wishes=[firstWish,...(await r.json()).slice(0,299)];renderWishes();return true;}catch{notice('讀取共享祝福失敗，請檢查網路與資料庫設定。');return false;}}
+$('refresh').onclick=()=>loadWishes();
+$('wishForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const nickname=$('nickname').value.trim(),message=$('message').value.trim();if(!nickname||!message||nickname.length>24||message.length>180){notice('請輸入暱稱及 180 字以內的祝福。');return;}if(Date.now()-lastPost<5000){notice('請稍等幾秒再留言。');return;}busy=true;$('submitWish').disabled=true;try{if(shared){const r=await fetch(endpoint,{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nickname,message}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);lastPost=Date.now();$('message').value='';const ok=await loadWishes();if(ok)notice('祝福已送出！審核通過後，星星就會亮起。');else notice('祝福已送出，等待審核；目前無法重新讀取公開留言。');}else{const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);const rows=[{id,nickname,message,created_at:new Date().toISOString()},...readLocal()].slice(0,300);localStorage.setItem(localKey,JSON.stringify(rows));lastPost=Date.now();$('message').value='';await loadWishes();notice('已掛上星星！目前僅儲存在這個瀏覽器。');}}catch{notice('無法確認是否送出，內容仍保留。請稍後重試，避免重複留言。');}finally{busy=false;$('submitWish').disabled=false;}};
+loadWishes();if(shared)setInterval(()=>{if(!document.hidden&&!busy)loadWishes();},15000);
+function hashText(x){let h=2166136261;for(const c of String(x)){h=Math.imul(h^c.charCodeAt(0),16777619);}return h>>>0;}
+
+const canvas=document.querySelector('#tree'),ctx=canvas.getContext('2d'),status=document.querySelector('#status');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,angle=0,elapsed=reduced?4:0,paused=reduced,last=0,drag=false,px=0,done=false;
+let seed=2026;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+const green=['#3b926b','#6bc69a','#a3e4b2','#d0f0be'];const gold=['#f4cc78','#ffe5a3','#fff4ce'];const red=['#d97572','#ffa89a'];
+const pts=[];const glyphs=['*','+','·','0','1','✧'];
+for(let i=0;i<2000;i++){
+ let t=rnd(),a=rnd()*Math.PI*2,layer=0.76+0.24*Math.pow((t*7)%1,.6),r=t*1.03*layer*(.63+.37*rnd());
+ pts.push({t,a,r,color:green[Math.floor(rnd()*green.length)],glyph:glyphs[Math.floor(rnd()*glyphs.length)],size:1.8+rnd()*3.7,phase:rnd()*6.28,kind:0});
+}
+for(let i=0;i<460;i++){let t=i/459;pts.push({t,a:t*6*Math.PI*2,r:t*1.04+.012,color:gold[i%3],glyph:i%6===0?'✦':'·',size:3.4+rnd()*2,phase:rnd()*6.28,kind:1});}
+for(let i=0;i<40;i++){let t=.15+rnd()*.82;pts.push({t,a:rnd()*Math.PI*2,r:t*1.03,color:i%3===0?red[i%2]:gold[i%3],glyph:'✦',size:6+rnd()*4,phase:rnd()*6.28,kind:2});}
+const snow=Array.from({length:95},()=>({x:rnd(),y:rnd(),v:.012+rnd()*.045,s:.5+rnd()*1.7,p:rnd()*6.28}));
+function resize(){const b=canvas.getBoundingClientRect();W=b.width;H=b.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+new ResizeObserver(resize).observe(canvas);resize();
+function star(x,y,r){ctx.save();ctx.translate(x,y);ctx.shadowColor='#ffda83';ctx.shadowBlur=22;ctx.fillStyle='#fff1b4';ctx.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,rad=i%2?r*.42:r;let xx=Math.cos(a)*rad,yy=Math.sin(a)*rad;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.closePath();ctx.fill();ctx.restore();}
+function draw(){if(!W||!H)return;ctx.clearRect(0,0,W,H);const cx=W/2,top=H*.12,treeH=H*.72,base=top+treeH,rad=Math.min(W*.33,treeH*.44),progress=Math.min(1,elapsed/3.4);let glow=ctx.createRadialGradient(cx,H*.54,0,cx,H*.54,Math.max(rad*1.8,1));glow.addColorStop(0,'rgba(76,174,116,.09)');glow.addColorStop(1,'rgba(76,174,116,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ for(const s of snow){const x=((s.x+Math.sin(elapsed*.4+s.p)*.018+1)%1)*W,y=((s.y+elapsed*s.v)%1)*H;ctx.fillStyle=`rgba(224,245,240,${.2+s.s*.13})`;ctx.beginPath();ctx.arc(x,y,s.s,0,Math.PI*2);ctx.fill();}
+ ctx.strokeStyle='rgba(211,192,131,.15)';ctx.lineWidth=1;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(cx,base+H*.085,rad*(.63+i*.22),H*(.019+i*.008),0,0,Math.PI*2);ctx.stroke();}
+ const visible=[];for(const p of pts){if(p.t<1-progress)continue;const a=p.a+angle,z=Math.sin(a)*p.r,x=Math.cos(a)*p.r,depth=1+z*.17;visible.push({p,z,x:cx+x*rad*depth,y:top+p.t*treeH-z*rad*.23});}visible.sort((a,b)=>a.z-b.z);
+ ctx.textAlign='center';ctx.textBaseline='middle';for(const q of visible){const p=q.p,tw=.76+.24*Math.sin(elapsed*2.7+p.phase);ctx.globalAlpha=Math.max(.18,Math.min(1,(.56+q.z*.35+(p.kind?.26:0))*tw));ctx.fillStyle=p.color;ctx.font=`${p.size*(.88+q.z*.16)}px monospace`;if(p.kind===2){ctx.shadowColor=p.color;ctx.shadowBlur=10;}ctx.fillText(p.glyph,q.x,q.y);ctx.shadowBlur=0;}ctx.globalAlpha=1;
+ hitStars=[];
+ for(const w of wishes){const h=hashText(w.id),t=.22+(h%1000)/1000*.74,a=(h>>>10)/4194304*Math.PI*2+angle;if(t<1-progress)continue;const r=t*.98,z=Math.sin(a)*r,x=cx+Math.cos(a)*r*rad*(1+z*.17),y=top+t*treeH-z*rad*.23;ctx.globalAlpha=.55+.45*(z+1)/2;star(x,y,Math.max(3.7,Math.min(W,H)*.018)*(1+.08*Math.sin(elapsed*3+h%30)));ctx.globalAlpha=1;hitStars.push({x,y,w});}
+ if(progress>.92)star(cx,top-8,Math.min(W,H)*.041*(1+.06*Math.sin(elapsed*3)));
+ if(progress===1&&!done){status.textContent='render complete · 2,500 light points';done=true;}else if(progress<1){status.textContent='generating tree... '+Math.floor(progress*100)+'%';}
+}
+function frame(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!paused){elapsed+=dt;if(!drag)angle+=dt*.48;}draw();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+let startX=0,startY=0;canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;startX=e.clientX;startY=e.clientY;canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(drag){angle+=(e.clientX-px)*.012;px=e.clientX;}});canvas.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-startX,e.clientY-startY)<9){const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const near=hitStars.map(s=>({...s,d:Math.hypot(s.x-x,s.y-y)})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<23)showWish(near.w);}drag=false;});for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>drag=false);
+const pause=document.querySelector('#pause');function pauseLabel(){pause.textContent=paused?'播放動畫':'暫停動畫';}pauseLabel();pause.onclick=()=>{paused=!paused;pauseLabel();};document.querySelector('#replay').onclick=()=>{elapsed=0;angle=0;done=false;paused=false;pauseLabel();};const letter=document.querySelector('#letter');document.querySelector('#wish').onclick=()=>letter.showModal();document.querySelector('#close').onclick=()=>letter.close();
+</script></body></html>
